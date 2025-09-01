@@ -101,8 +101,8 @@ Set-Location "C:\LicenseManager"
 # Avvia server backend
 node server/server.cjs
 
-# Il server dovrebbe avviarsi su porta 3001
-# Dovresti vedere: "🚀 Server avviato su porta 3001"
+# Il server dovrebbe avviarsi su porta 3003
+# Dovresti vedere: "🚀 Server avviato su porta 3003"
 ```
 
 ### 2. Avviare Frontend (Terminal 2)
@@ -131,7 +131,7 @@ Start-Process "http://localhost:5173"
 Get-Process -Name "node" -ErrorAction SilentlyContinue
 
 # Verifica porte in uso
-netstat -an | Select-String ":3001"
+netstat -an | Select-String ":3003"
 netstat -an | Select-String ":5173"
 ```
 
@@ -182,8 +182,8 @@ Start-Service -Name "MSSQL$SQLEXPRESS"
 
 #### 2. Porta già in uso
 ```powershell
-# Trova processo che usa la porta 3001
-netstat -ano | Select-String ":3001"
+# Trova processo che usa la porta 3003
+netstat -ano | Select-String ":3003"
 
 # Termina processo (sostituisci PID con il numero trovato)
 Stop-Process -Id <PID> -Force
@@ -226,7 +226,7 @@ node server/server.cjs
 ### 1. Firewall Windows
 ```powershell
 # Apri porte necessarie (solo se serve accesso esterno)
-New-NetFirewallRule -DisplayName "License Manager Backend" -Direction Inbound -Protocol TCP -LocalPort 3001 -Action Allow
+New-NetFirewallRule -DisplayName "License Manager Backend" -Direction Inbound -Protocol TCP -LocalPort 3003 -Action Allow
 New-NetFirewallRule -DisplayName "License Manager Frontend" -Direction Inbound -Protocol TCP -LocalPort 5173 -Action Allow
 ```
 
@@ -249,4 +249,4 @@ Se incontri problemi:
 1. Verifica che tutti i prerequisiti siano installati
 2. Controlla i log nei terminali per errori specifici
 3. Verifica la connessione al database
-4. Assicurati che le porte 3001 e 5173 siano libere
+4. Assicurati che le porte 3003 e 5173 siano libere

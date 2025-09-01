@@ -1,7 +1,7 @@
 import { DocumentManager } from '../types';
 
 const API_BASE_URL =
-  process.env.NODE_ENV === "production" ? "/api" : "http://localhost:3001/api";
+  process.env.NODE_ENV === "production" ? "/api" : "http://localhost:3003/api";
 
 class ApiService {
   private async request<T>(
@@ -43,7 +43,7 @@ class ApiService {
       console.error(`❌ API Error (${endpoint}):`, error);
       if (error instanceof TypeError && error.message.includes("fetch")) {
         throw new Error(
-          "Impossibile connettersi al server. Assicurati che il backend sia in esecuzione su porta 3001."
+          "Impossibile connettersi al server. Assicurati che il backend sia in esecuzione su porta 3003."
         );
       }
       throw error;

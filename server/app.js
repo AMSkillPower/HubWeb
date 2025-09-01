@@ -6,14 +6,8 @@ require('dotenv').config();
 // Import database configuration - Modifica questa riga
 const { getConnection } = require('./server/config/database');
 
-// Import routes
-const clientiRoutes = require('./server/routes/clienti');
-const softwareRoutes = require('./server/routes/software');
-const licenzeRoutes = require('./server/routes/licenze');
-const documentManagerRoutes = require('./server/routes/documentManager');
-
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3003;
 
 // Middleware
 app.use(cors());
@@ -31,11 +25,6 @@ app.use(async (req, res, next) => {
   }
 });
 
-// API Routes
-app.use('/api/clienti', clientiRoutes);
-app.use('/api/software', softwareRoutes);
-app.use('/api/licenze', licenzeRoutes);
-app.use('/api/documentManager', documentManagerRoutes);
 
 // Health check endpoint con verifica database
 app.get('/api/health', async (req, res) => {

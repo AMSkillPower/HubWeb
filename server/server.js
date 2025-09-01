@@ -5,15 +5,8 @@ require('dotenv').config();
 
 // Importa la connessione al database MSSQL
 const { getConnection } = require('./config/database');
-
-// Import routes
-const clientiRoutes = require('./routes/clienti');
-const softwareRoutes = require('./routes/software');
-const licenzeRoutes = require('./routes/licenze');
-const documentManagerRoutes = require('./routes/documentManager');
-
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3003;
 
 // Middleware per iniettare la connessione al database nelle richieste
 app.use(async (req, res, next) => {
@@ -31,11 +24,6 @@ app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// Routes API
-app.use('/api/clienti', clientiRoutes);
-app.use('/api/software', softwareRoutes);
-app.use('/api/licenze', licenzeRoutes);
-app.use('/api/documentManager', documentManagerRoutes);
 
 // Health check endpoint
 app.get('/api/health', async (req, res) => {

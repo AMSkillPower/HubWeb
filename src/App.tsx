@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { AppProvider } from './context/AppContext';
 import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
-import ClientiManager from './components/ClientiManager';
-import SoftwareManager from './components/SoftwareManager';
-import LicenzeManager from './components/LicenzeManager';
-import DocumentManagerComponent from './components/DocumentManager';
 import { Toaster } from 'react-hot-toast';
 
 function App() {
